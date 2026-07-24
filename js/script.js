@@ -1,100 +1,49 @@
-/* ==========================================
-   PORTFOLIO JAVASCRIPT
-   Godwin Portfolio
-========================================== */
-
-/* =========================
-   TYPING ANIMATION
-========================= */
-
-const typingElement = document.getElementById("typing");
-
-const words = [
-    "Full Stack Developer",
-    "Cybersecurity Enthusiast",
-    "Product Builder"
-];
-
-let wordIndex = 0;
-let charIndex = 0;
-let deleting = false;
-
-function typeWriter(){
-
-    if(!typingElement) return;
-
-    const currentWord = words[wordIndex];
-
-    if(!deleting){
-
-        typingElement.textContent =
-        currentWord.substring(0,charIndex + 1);
-
-        charIndex++;
-
-        if(charIndex === currentWord.length){
-
-            deleting = true;
-
-            setTimeout(typeWriter,1800);
-
-            return;
-
-        }
-
-    }else{
-
-        typingElement.textContent =
-        currentWord.substring(0,charIndex - 1);
-
-        charIndex--;
-
-        if(charIndex === 0){
-
-            deleting = false;
-
-            wordIndex++;
-
-            if(wordIndex >= words.length){
-
-                wordIndex = 0;
-
-            }
-
-        }
-
-    }
-
-    setTimeout(typeWriter, deleting ? 60 : 100);
-
-}
-
-typeWriter();
+/* =========================================================
+   GODWIN EZEKIEL — PORTFOLIO V2
+   Main JavaScript
+   ========================================================= */
 
 
-/* =========================
-   MOBILE MENU
-========================= */
+/* =========================================================
+   1. SELECT ELEMENTS
+   ========================================================= */
+
+const header = document.querySelector(".header");
 
 const menuBtn = document.querySelector(".menu-btn");
 
-const navLinks = document.querySelector(".nav-links");
+const navbar = document.querySelector(".navbar");
 
-if(menuBtn){
+const navLinks = document.querySelectorAll(".nav-links a");
 
-    menuBtn.addEventListener("click",()=>{
+const sections = document.querySelectorAll("section[id]");
 
-        navLinks.classList.toggle("show");
+const contactForm = document.querySelector(".contact-form");
+
+
+/* =========================================================
+   2. MOBILE NAVIGATION
+   ========================================================= */
+
+if (menuBtn && navbar) {
+
+    menuBtn.addEventListener("click", () => {
+
+        navbar.classList.toggle("active");
 
         const icon = menuBtn.querySelector("i");
 
-        if(navLinks.classList.contains("show")){
+        if (navbar.classList.contains("active")) {
 
-            icon.className = "ri-close-line";
+            icon.classList.remove("fa-bars");
 
-        }else{
+            icon.classList.add("fa-xmark");
 
-            icon.className = "ri-menu-3-line";
+        } else {
+
+            icon.classList.remove("fa-xmark");
+
+            icon.classList.add("fa-bars");
 
         }
 
@@ -103,18 +52,32 @@ if(menuBtn){
 }
 
 
-/* Close menu after clicking */
+/* =========================================================
+   3. CLOSE MOBILE MENU
+   When a navigation link is clicked
+   ========================================================= */
 
-document.querySelectorAll(".nav-links a").forEach(link=>{
+navLinks.forEach(link => {
 
-    link.addEventListener("click",()=>{
+    link.addEventListener("click", () => {
 
-        navLinks.classList.remove("show");
+        if (navbar) {
 
-        if(menuBtn){
+            navbar.classList.remove("active");
 
-            menuBtn.querySelector("i").className =
-            "ri-menu-3-line";
+        }
+
+        if (menuBtn) {
+
+            const icon = menuBtn.querySelector("i");
+
+            if (icon) {
+
+                icon.classList.remove("fa-xmark");
+
+                icon.classList.add("fa-bars");
+
+            }
 
         }
 
@@ -123,37 +86,80 @@ document.querySelectorAll(".nav-links a").forEach(link=>{
 });
 
 
-/* =========================
-   ACTIVE NAVIGATION
-========================= */
+/* =========================================================
+   4. HEADER SCROLL EFFECT
+   ========================================================= */
 
-const sections = document.querySelectorAll("section");
+function handleHeaderScroll() {
 
-const navItems = document.querySelectorAll(".nav-links a");
+    if (!header) return;
 
-window.addEventListener("scroll",()=>{
+    if (window.scrollY > 50) {
 
-    let current = "";
+        header.classList.add("scrolled");
 
-    sections.forEach(section=>{
+    } else {
 
-        const top = section.offsetTop - 150;
+        header.classList.remove("scrolled");
 
-        const height = section.offsetHeight;
+    }
 
-        if(pageYOffset >= top){
+}
 
-            current = section.getAttribute("id");
+
+window.addEventListener(
+    "scroll",
+    handleHeaderScroll
+);
+
+
+/* Run once when page loads */
+
+handleHeaderScroll();
+
+
+/* =========================================================
+   5. ACTIVE NAVIGATION LINK
+   Updates navbar based on current section
+   ========================================================= */
+
+function updateActiveNav() {
+
+    let currentSection = "";
+
+    sections.forEach(section => {
+
+        const sectionTop =
+            section.offsetTop - 150;
+
+        const sectionHeight =
+            section.offsetHeight;
+
+        if (
+            window.scrollY >= sectionTop &&
+            window.scrollY <
+            sectionTop + sectionHeight
+        ) {
+
+            currentSection =
+                section.getAttribute("id");
 
         }
 
     });
 
-    navItems.forEach(link=>{
+
+    navLinks.forEach(link => {
 
         link.classList.remove("active");
 
-        if(link.getAttribute("href") === "#" + current){
+        const linkTarget =
+            link.getAttribute("href");
+
+        if (
+            linkTarget ===
+            `#${currentSection}`
+        ) {
 
             link.classList.add("active");
 
@@ -161,196 +167,317 @@ window.addEventListener("scroll",()=>{
 
     });
 
-});
+}
 
 
-/* =========================
-   HEADER SHADOW
-========================= */
-
-const header = document.querySelector("header");
-
-window.addEventListener("scroll",()=>{
-
-    if(window.scrollY > 60){
-
-        header.style.boxShadow =
-        "0 15px 40px rgba(0,0,0,.25)";
-
-    }
-
-    else{
-
-        header.style.boxShadow = "none";
-
-    }
-
-});
-
-
-/* =========================
-   SCROLL REVEAL
-========================= */
-
-const revealElements =
-document.querySelectorAll(
-".section-title,.about-grid,.skills-grid,.projects-grid,.contact-box"
+window.addEventListener(
+    "scroll",
+    updateActiveNav
 );
 
-const reveal = ()=>{
 
-    revealElements.forEach(item=>{
+/* Run once when page loads */
 
-        const windowHeight =
-        window.innerHeight;
-
-        const top =
-        item.getBoundingClientRect().top;
-
-        if(top < windowHeight - 120){
-
-            item.classList.add("active");
-
-        }
-
-    });
-
-};
-
-window.addEventListener("scroll",reveal);
-
-reveal();
+updateActiveNav();
 
 
-/* =========================
-   SMOOTH SCROLL
-========================= */
+/* =========================================================
+   6. SMOOTH SCROLL
+   ========================================================= */
 
-document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+navLinks.forEach(link => {
 
-    anchor.addEventListener("click",function(e){
+    link.addEventListener(
+        "click",
+        function (event) {
 
-        e.preventDefault();
+            const targetId =
+                this.getAttribute("href");
 
-        const target =
-        document.querySelector(this.getAttribute("href"));
+            if (
+                !targetId ||
+                !targetId.startsWith("#")
+            ) {
 
-        if(target){
+                return;
 
-            target.scrollIntoView({
+            }
 
-                behavior:"smooth"
+            const targetSection =
+                document.querySelector(
+                    targetId
+                );
+
+            if (!targetSection) {
+
+                return;
+
+            }
+
+            event.preventDefault();
+
+            const headerHeight =
+                header
+                    ? header.offsetHeight
+                    : 0;
+
+            const targetPosition =
+                targetSection.offsetTop -
+                headerHeight;
+
+            window.scrollTo({
+
+                top: targetPosition,
+
+                behavior: "smooth"
 
             });
 
         }
-
-    });
-
-});
-
-
-/* =========================
-   PARALLAX PROFILE
-========================= */
-
-const profile = document.querySelector(".profile-card");
-
-window.addEventListener("mousemove",(e)=>{
-
-    if(!profile) return;
-
-    const x =
-    (window.innerWidth/2 - e.clientX)/35;
-
-    const y =
-    (window.innerHeight/2 - e.clientY)/35;
-
-    profile.style.transform =
-    `rotateY(${x}deg) rotateX(${-y}deg)`;
+    );
 
 });
 
 
-/* =========================
-   COUNTER ANIMATION
-========================= */
+/* =========================================================
+   7. CLOSE MOBILE MENU WHEN CLICKING OUTSIDE
+   ========================================================= */
 
-const counters =
-document.querySelectorAll(".stat-card h2");
+document.addEventListener(
+    "click",
+    (event) => {
 
-let started = false;
+        if (
+            !navbar ||
+            !menuBtn
+        ) {
 
-function runCounter(){
+            return;
 
-    if(started) return;
+        }
 
-    const trigger =
-    document.querySelector("#about");
 
-    if(!trigger) return;
+        const clickedInsideNavbar =
+            navbar.contains(event.target);
 
-    const top =
-    trigger.getBoundingClientRect().top;
+        const clickedMenuButton =
+            menuBtn.contains(event.target);
 
-    if(top < window.innerHeight - 100){
 
-        started = true;
+        if (
+            navbar.classList.contains("active") &&
+            !clickedInsideNavbar &&
+            !clickedMenuButton
+        ) {
 
-        counters.forEach(counter=>{
+            navbar.classList.remove(
+                "active"
+            );
 
-            const target =
-            parseInt(counter.innerText);
 
-            if(isNaN(target)) return;
+            const icon =
+                menuBtn.querySelector("i");
 
-            let count = 0;
 
-            const update = ()=>{
+            if (icon) {
 
-                count += Math.ceil(target/40);
+                icon.classList.remove(
+                    "fa-xmark"
+                );
 
-                if(count >= target){
+                icon.classList.add(
+                    "fa-bars"
+                );
 
-                    counter.innerText = target + "+";
+            }
 
-                    return;
+        }
+
+    }
+);
+
+
+/* =========================================================
+   8. ESCAPE KEY CLOSES MOBILE MENU
+   ========================================================= */
+
+document.addEventListener(
+    "keydown",
+    (event) => {
+
+        if (
+            event.key === "Escape" &&
+            navbar &&
+            navbar.classList.contains("active")
+        ) {
+
+            navbar.classList.remove(
+                "active"
+            );
+
+
+            if (menuBtn) {
+
+                const icon =
+                    menuBtn.querySelector("i");
+
+
+                if (icon) {
+
+                    icon.classList.remove(
+                        "fa-xmark"
+                    );
+
+                    icon.classList.add(
+                        "fa-bars"
+                    );
 
                 }
 
-                counter.innerText = count + "+";
+            }
 
-                requestAnimationFrame(update);
-
-            };
-
-            update();
-
-        });
+        }
 
     }
+);
+
+
+/* =========================================================
+   9. CONTACT FORM
+   Basic frontend interaction
+   ========================================================= */
+/* =========================================================
+   CONTACT FORM
+   Basic frontend interaction
+   ========================================================= */
+
+if (contactForm) {
+
+    contactForm.addEventListener(
+        "submit",
+        (event) => {
+
+            event.preventDefault();
+
+
+            /* Select fields by their IDs */
+
+            const name =
+                document.querySelector("#name");
+
+            const email =
+                document.querySelector("#email");
+
+            const message =
+                document.querySelector("#message");
+
+
+            /* Make sure the fields exist */
+
+            if (
+                !name ||
+                !email ||
+                !message
+            ) {
+
+                console.error(
+                    "Contact form fields could not be found."
+                );
+
+                return;
+
+            }
+
+
+            /* Validate required fields */
+
+            if (
+                !name.value.trim() ||
+                !email.value.trim() ||
+                !message.value.trim()
+            ) {
+
+                alert(
+                    "Please fill in all required fields."
+                );
+
+                return;
+
+            }
+
+
+            /* Basic email validation */
+
+            const emailPattern =
+                /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+
+            if (
+                !emailPattern.test(
+                    email.value.trim()
+                )
+            ) {
+
+                alert(
+                    "Please enter a valid email address."
+                );
+
+                return;
+
+            }
+
+
+            /* Temporary success message */
+
+            alert(
+                "Thanks for reaching out! Your message has been received."
+            );
+
+
+            /* Clear the form */
+
+            contactForm.reset();
+
+        }
+    );
 
 }
 
-window.addEventListener("scroll",runCounter);
+/* =========================================================
+   10. PREVENT BROKEN EMPTY LINKS
+   ========================================================= */
+
+const emptyLinks =
+    document.querySelectorAll(
+        'a[href="#"]'
+    );
 
 
-/* =========================
-   PRELOADER
-========================= */
+emptyLinks.forEach(link => {
 
-window.addEventListener("load",()=>{
+    link.addEventListener(
+        "click",
+        (event) => {
 
-    document.body.classList.add("loaded");
+            event.preventDefault();
+
+        }
+    );
 
 });
 
 
-/* =========================
-   CONSOLE MESSAGE
-========================= */
+/* =========================================================
+   11. PAGE LOAD
+   ========================================================= */
 
-console.log(
-"%cWelcome to Godwin's Portfolio 🚀",
-"color:#00d4ff;font-size:18px;font-weight:bold;"
+window.addEventListener(
+    "load",
+    () => {
+
+        document.body.classList.add(
+            "loaded"
+        );
+
+    }
 );

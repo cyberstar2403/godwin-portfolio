@@ -1,0 +1,616 @@
+/* =========================================================
+   GODWIN EZEKIEL — PORTFOLIO V2
+   Animation Stylesheet
+   ========================================================= */
+
+
+/* =========================================================
+   1. HERO CONTENT ANIMATIONS
+   ========================================================= */
+
+.hero-tag {
+
+    animation:
+        fadeInUp 0.8s ease forwards;
+
+}
+
+
+.hero-content h1 {
+
+    animation:
+        fadeInUp 0.8s ease 0.1s forwards;
+
+    opacity: 0;
+
+}
+
+
+.hero-content h2 {
+
+    animation:
+        fadeInUp 0.8s ease 0.2s forwards;
+
+    opacity: 0;
+
+}
+
+
+.hero-content > p {
+
+    animation:
+        fadeInUp 0.8s ease 0.3s forwards;
+
+    opacity: 0;
+
+}
+
+
+.hero-buttons {
+
+    animation:
+        fadeInUp 0.8s ease 0.4s forwards;
+
+    opacity: 0;
+
+}
+
+
+.social-icons {
+
+    animation:
+        fadeInUp 0.8s ease 0.5s forwards;
+
+    opacity: 0;
+
+}
+
+
+/* =========================================================
+   2. HERO IMAGE ANIMATION
+   ========================================================= */
+
+.hero-image {
+
+    animation:
+        fadeInRight 1s ease 0.3s forwards;
+
+    opacity: 0;
+
+}
+
+
+/* =========================================================
+   3. FLOATING CARDS
+   ========================================================= */
+
+.floating-card {
+
+    animation:
+        floating 4s ease-in-out infinite;
+
+}
+
+
+.card-one {
+
+    animation-delay: 0s;
+
+}
+
+
+.card-two {
+
+    animation-delay: 1s;
+
+}
+
+
+.card-three {
+
+    animation-delay: 2s;
+
+}
+
+
+.card-four {
+
+    animation-delay: 3s;
+
+}
+
+
+/* =========================================================
+   4. IMAGE WRAPPER
+   ========================================================= */
+
+.image-wrapper {
+
+    animation:
+        pulseGlow 4s ease-in-out infinite;
+
+}
+
+
+/* =========================================================
+   5. SCROLL REVEAL
+   ========================================================= */
+
+.reveal {
+
+    opacity: 0;
+
+    transform:
+        translateY(40px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+
+}
+
+
+.reveal.active {
+
+    opacity: 1;
+
+    transform:
+        translateY(0);
+
+}
+
+
+/* =========================================================
+   6. REVEAL FROM LEFT
+   ========================================================= */
+
+.reveal-left {
+
+    opacity: 0;
+
+    transform:
+        translateX(-50px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+
+}
+
+
+.reveal-left.active {
+
+    opacity: 1;
+
+    transform:
+        translateX(0);
+
+}
+
+
+/* =========================================================
+   7. REVEAL FROM RIGHT
+   ========================================================= */
+
+.reveal-right {
+
+    opacity: 0;
+
+    transform:
+        translateX(50px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+
+}
+
+
+.reveal-right.active {
+
+    opacity: 1;
+
+    transform:
+        translateX(0);
+
+}
+
+
+/* =========================================================
+   8. SCALE REVEAL
+   ========================================================= */
+
+.reveal-scale {
+
+    opacity: 0;
+
+    transform:
+        scale(0.9);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+
+}
+
+
+.reveal-scale.active {
+
+    opacity: 1;
+
+    transform:
+        scale(1);
+
+}
+
+
+/* =========================================================
+   9. STAGGER ANIMATIONS
+   ========================================================= */
+
+.skill-card,
+.service-card,
+.project-card {
+
+    opacity: 0;
+
+    transform:
+        translateY(30px);
+
+}
+
+
+.skill-card.show,
+.service-card.show,
+.project-card.show {
+
+    opacity: 1;
+
+    transform:
+        translateY(0);
+
+    transition:
+        opacity 0.6s ease,
+        transform 0.6s ease;
+
+}
+
+
+/* Individual delays */
+
+.skill-card:nth-child(1),
+.service-card:nth-child(1),
+.project-card:nth-child(1) {
+
+    transition-delay: 0.1s;
+
+}
+
+
+.skill-card:nth-child(2),
+.service-card:nth-child(2),
+.project-card:nth-child(2) {
+
+    transition-delay: 0.2s;
+
+}
+
+
+.skill-card:nth-child(3),
+.service-card:nth-child(3),
+.project-card:nth-child(3) {
+
+    transition-delay: 0.3s;
+
+}
+
+
+.skill-card:nth-child(4),
+.project-card:nth-child(4) {
+
+    transition-delay: 0.4s;
+
+}
+
+
+.skill-card:nth-child(5),
+.project-card:nth-child(5) {
+
+    transition-delay: 0.5s;
+
+}
+
+
+.skill-card:nth-child(6),
+.project-card:nth-child(6) {
+
+    transition-delay: 0.6s;
+
+}
+
+
+.skill-card:nth-child(7) {
+
+    transition-delay: 0.7s;
+
+}
+
+
+.skill-card:nth-child(8) {
+
+    transition-delay: 0.8s;
+
+}
+
+
+/* =========================================================
+   10. TIMELINE ANIMATION
+   ========================================================= */
+
+.timeline-item {
+
+    opacity: 0;
+
+    transform:
+        translateY(30px);
+
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+
+}
+
+
+.timeline-item.show {
+
+    opacity: 1;
+
+    transform:
+        translateY(0);
+
+}
+
+
+/* =========================================================
+   11. CONTACT ANIMATION
+   ========================================================= */
+
+.contact-item {
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        background 0.3s ease;
+
+}
+
+
+.contact-item:hover {
+
+    transform:
+        translateX(5px);
+
+    border-color:
+        var(--border-primary);
+
+    background:
+        rgba(0, 212, 255, 0.03);
+
+}
+
+
+/* =========================================================
+   12. BUTTON ANIMATION
+   ========================================================= */
+
+.btn {
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+
+.btn::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: -100%;
+
+    width: 100%;
+
+    height: 100%;
+
+    background:
+        rgba(255, 255, 255, 0.15);
+
+    transform:
+        skewX(-20deg);
+
+    transition:
+        left 0.5s ease;
+
+}
+
+
+.btn:hover::before {
+
+    left: 120%;
+
+}
+
+
+/* Keep button text above shine */
+
+.btn > * {
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+
+/* =========================================================
+   13. KEYFRAMES
+   ========================================================= */
+
+
+/* Fade Up */
+
+@keyframes fadeInUp {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(30px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+/* Fade Right */
+
+@keyframes fadeInRight {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateX(50px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateX(0);
+
+    }
+
+}
+
+
+/* Floating */
+
+@keyframes floating {
+
+    0% {
+
+        transform:
+            translateY(0);
+
+    }
+
+    50% {
+
+        transform:
+            translateY(-12px);
+
+    }
+
+    100% {
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+/* Glow Pulse */
+
+@keyframes pulseGlow {
+
+    0% {
+
+        box-shadow:
+            0 0 30px
+            rgba(0, 212, 255, 0.1);
+
+    }
+
+    50% {
+
+        box-shadow:
+            0 0 60px
+            rgba(0, 212, 255, 0.25);
+
+    }
+
+    100% {
+
+        box-shadow:
+            0 0 30px
+            rgba(0, 212, 255, 0.1);
+
+    }
+
+}
+
+
+/* =========================================================
+   14. NAVBAR ANIMATION
+   ========================================================= */
+
+.header {
+
+    transition:
+        padding 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+
+}
+
+
+.header.scrolled {
+
+    box-shadow:
+        0 5px 30px
+        rgba(0, 0, 0, 0.2);
+
+}
+
+
+/* =========================================================
+   15. REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation-duration: 0.01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+
+        scroll-behavior: auto !important;
+
+    }
+
+}
