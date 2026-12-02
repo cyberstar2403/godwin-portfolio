@@ -8,8 +8,8 @@
   --ink: #F4F0E8;
   --muted: #BDBBB6;
   --accent: #C5AE88;
-  --display: "Bricolage Grotesque Variable", sans-serif;
-  --body: "DM Sans Variable", sans-serif;
+  --display: var(--portfolio-display), sans-serif;
+  --body: var(--portfolio-body), sans-serif;
 }
 
 html { scroll-padding-top: 1.5rem; }
