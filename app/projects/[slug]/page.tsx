@@ -49,15 +49,17 @@ export default async function ProjectPage({ params }: Props) {
             )}
           </header>
 
-          <figure className="case-figure">
-            <ProjectMedia project={project} caseStudy />
-            {project.image && <figcaption>{project.image.caption}</figcaption>}
-          </figure>
+          {project.image && (
+            <figure className="case-figure">
+              <ProjectMedia image={project.image} caseStudy />
+              <figcaption>{project.image.caption}</figcaption>
+            </figure>
+          )}
 
           {project.mediaNote && <p className="media-note">{project.mediaNote}</p>}
 
           {project.story.length > 0 && (
-            <div className="case-content grid">
+            <div className={`case-content grid${project.stack ? " case-content-with-stack" : ""}`}>
               {project.stack && (
                 <aside className="case-stack" aria-labelledby="stack-title">
                   <h2 className="eyebrow" id="stack-title">Technologies</h2>

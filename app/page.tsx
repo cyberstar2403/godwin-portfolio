@@ -12,16 +12,12 @@ export default function Home() {
       <main className="shell" id="main-content">
         <section className="hero grid items-center" id="home" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <p className="eyebrow hero-label">Introduction</p>
             <h1 className="hero-title" id="hero-title">Ezekiel<br />{" "}Godwin<span aria-hidden="true">.</span></h1>
             <p className="hero-roles">Web Developer · Pentester · AI Video Creator</p>
             <a className="button button-primary" href="#projects">View work</a>
           </div>
-          <div className="portrait-frame">
-            <div className="portrait-window">
-              <Image className="portrait" src={portrait} alt="Portrait of Ezekiel Godwin" preload unoptimized />
-            </div>
-            <span className="portrait-corner" aria-hidden="true" />
+          <div className="hero-portrait">
+            <Image className="portrait" src={portrait} alt="Portrait of Ezekiel Godwin" preload decoding="sync" unoptimized />
           </div>
         </section>
 
@@ -29,12 +25,13 @@ export default function Home() {
           <h2 className="section-title" id="work-title">Selected Work</h2>
           <div className="project-grid grid">
             {projects.map((project) => (
-              <article className={`project-card ${project.image ? "project-feature" : ""}`} key={project.slug}>
-                <ProjectMedia project={project} />
+              <article className={`project-card ${project.slug === "campusnest" ? "project-feature" : ""}`} key={project.slug}>
+                {project.image && <ProjectMedia image={project.image} />}
                 <div className="project-card-copy">
                   <p className="eyebrow">{project.discipline}</p>
                   <h3>{project.title}</h3>
                   <p className="project-summary">{project.summary}</p>
+                  {project.mediaNote && <p className="project-media-note">{project.mediaNote}</p>}
                   <Link className="project-link" href={`/projects/${project.slug}/`} aria-label={`View project: ${project.title}`}>View project</Link>
                 </div>
               </article>
@@ -44,17 +41,14 @@ export default function Home() {
 
         <section className="page-section split-section grid" id="experience" aria-labelledby="experience-title">
           <h2 className="section-title" id="experience-title">My Experience</h2>
-          <ol className="experience-list">
+          <ul className="experience-list">
             {experience.map((item) => (
-              <li className="grid" key={item.year}>
-                <span className="eyebrow">{item.year}</span>
-                <div>
-                  <h3>{item.title}</h3>
-                  <p>{item.detail}</p>
-                </div>
+              <li key={item.organization}>
+                <h3>{item.organization}</h3>
+                <p>{item.role}</p>
               </li>
             ))}
-          </ol>
+          </ul>
         </section>
 
         <section className="page-section split-section grid" id="skills" aria-labelledby="technologies-title">

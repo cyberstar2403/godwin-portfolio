@@ -50,34 +50,42 @@ export const projects: readonly Project[] = [
     slug: "sql-injection-training-lab",
     title: "SQL Injection Training Lab",
     discipline: "Application security",
-    summary: "A hands-on training project about SQL injection and safer database access.",
-    mediaNote: "Lab screenshots, a demo link, and a walkthrough are pending.",
-    story: [],
+    summary: "In a training lab, I used SQL injection in a login form and gained access to a different account.",
+    mediaNote: "Redacted lab screenshot pending.",
+    story: [
+      {
+        title: "Security impact",
+        body: "The same flaw in a live application could expose someone else’s data or let a visitor act as that user.",
+      },
+      {
+        title: "How to prevent it",
+        body: "Use parameterized database queries for authentication and verify that attempts to sign in with invalid credentials never create a session.",
+      },
+    ],
   },
   {
     slug: "cybers-studio-advert",
     title: "Cyber’s Studio Advert",
     discipline: "AI video production",
     summary: "An AI video advert created for Cyber’s Studio.",
-    mediaNote: "The finished advert, a poster frame, and production notes are pending.",
+    mediaNote: "Frame from the finished advert pending.",
     story: [],
   },
 ];
 
 export const contact = {
-  email: "ezekielgodwin2403@email.com",
+  email: "ezekielgodwin2403@gmail.com",
   github: "https://github.com/cyberstar2403",
   social: "https://x.com/cyberstar2024",
 };
 
 export const experience = [
-  { year: "2026", title: "Backend development", detail: "Started building full-stack applications with Node.js, Express, and MongoDB." },
-  { year: "2025", title: "Frontend development", detail: "Built responsive websites and personal projects." },
-  { year: "2024", title: "Programming foundations", detail: "Started with HTML, CSS, and the fundamentals of web development." },
+  { organization: "Sandlip Technologies", role: "SIWES placement" },
+  { organization: "KORNECT Academy", role: "Training" },
 ];
 
 export const technologies = [
-  { group: "Frontend", tools: "HTML · CSS · JavaScript · TypeScript · React · Tailwind CSS" },
-  { group: "Backend & data", tools: "Node.js · Express · MongoDB · Supabase" },
-  { group: "Tools", tools: "Git · Linux" },
+  { group: "Web Development", tools: "HTML · CSS · JavaScript · TypeScript · React · Tailwind CSS · Node.js · Express · MongoDB · Supabase · Git" },
+  { group: "Pentesting", tools: "Burp Suite · Linux" },
+  { group: "AI Video", tools: "Google Flow · CapCut" },
 ];

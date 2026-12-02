@@ -11,4 +11,4 @@ Run `npm run build` to export the public pages to `out/`. To make a local export
 ## Project assets
 
 - The portrait was carried over from the original portfolio. The CampusNest images are captures of the [public site](https://campus-nest-alpha-two.vercel.app/).
-- SQL Injection Training Lab needs screenshots, a demo link, and walkthrough material. Cyber’s Studio Advert needs the finished video, a poster frame, and production notes. Their preview routes flag those gaps.
+- SQL Injection Training Lab still needs a redacted screenshot. Cyber’s Studio Advert still needs a frame from the finished video.
