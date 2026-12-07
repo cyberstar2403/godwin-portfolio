@@ -8,6 +8,8 @@ import { localPath } from "@/lib/local-path";
 import { maxImageBytes, writeUpToText, type ProjectContent, type ProjectImage } from "@/lib/project-content";
 
 const acceptedImages = "image/jpeg,image/png,image/webp,image/gif";
+type ImageSelection = { files: File[]; type: "cover" | "screenshots" };
+
 const fields = [
   { key: "title", label: "Project title", max: 100 },
   { key: "category", label: "Category", max: 60 },
@@ -55,6 +57,8 @@ export function ProjectEditor({
   const [screenshots, setScreenshots] = useState(draft.screenshots);
   const [uploading, setUploading] = useState(false);
   const [uploadError, setUploadError] = useState("");
+  const [uploadMessage, setUploadMessage] = useState("");
+  const [retrySelection, setRetrySelection] = useState<ImageSelection | null>(null);
   const busy = saving || uploading;
   const isPublished = state.status ? state.status !== "Draft" : published;
 
@@ -62,9 +66,11 @@ export function ProjectEditor({
     setText((current) => ({ ...current, [key]: value }));
   }
 
-  async function upload(files: File[], type: "cover" | "screenshots") {
+  async function upload({ files, type }: ImageSelection) {
     if (!files.length || busy) return;
     setUploadError("");
+    setUploadMessage("");
+    setRetrySelection(null);
     if (type === "screenshots" && files.length + screenshots.length > 8) {
       setUploadError("A project can have up to eight screenshots.");
       return;
@@ -75,20 +81,30 @@ export function ProjectEditor({
     }
 
     setUploading(true);
+    let completed = 0;
+    let retryable = true;
     try {
       for (const file of files) {
         const form = new FormData();
         form.set("image", file);
         const response = await fetch(localPath(`/admin/upload/${id}/`), { method: "POST", body: form });
         const result = await response.json().catch(() => null);
-        if (!response.ok || !result?.asset) throw new Error(result?.error || "Could not upload the image.");
+        if (!response.ok || !result?.asset) {
+          retryable = response.status >= 500 || response.ok;
+          const message = response.status === 413 ? "The image is too large. Choose a smaller image." : "Could not upload the image.";
+          setUploadError(result?.error || message);
+          break;
+        }
         const image: ProjectImage = { asset: result.asset, alt: "" };
         if (type === "cover") setCover(image);
         else setScreenshots((current) => [...current, image]);
+        completed += 1;
       }
-    } catch (error) {
-      setUploadError(error instanceof Error ? error.message : "Could not upload the image.");
+      if (completed === files.length) setUploadMessage("Upload complete. Add alt text and save your draft.");
+    } catch {
+      setUploadError("Could not reach the upload service. Try again in a moment.");
     } finally {
+      if (retryable && completed < files.length) setRetrySelection({ files: files.slice(completed), type });
       setUploading(false);
     }
   }
@@ -130,7 +146,7 @@ export function ProjectEditor({
           <input type="file" accept={acceptedImages} disabled={busy} onChange={(event) => {
             const files = Array.from(event.target.files ?? []);
             event.target.value = "";
-            void upload(files, "cover");
+            void upload({ files, type: "cover" });
           }} />
         </label>
         {cover && <ImageField image={cover} kind="Cover" changeAlt={(alt) => setCover({ ...cover, alt })} remove={() => setCover(null)} />}
@@ -138,7 +154,7 @@ export function ProjectEditor({
           <input type="file" accept={acceptedImages} multiple disabled={busy || screenshots.length >= 8} onChange={(event) => {
             const files = Array.from(event.target.files ?? []);
             event.target.value = "";
-            void upload(files, "screenshots");
+            void upload({ files, type: "screenshots" });
           }} />
         </label>
         {screenshots.map((image, index) => (
@@ -148,7 +164,9 @@ export function ProjectEditor({
             remove={() => setScreenshots(screenshots.filter((_, itemIndex) => itemIndex !== index))}
           />
         ))}
-        <AdminFeedback error={uploadError} message={uploading ? "Uploading images…" : undefined} />
+        <AdminFeedback error={uploadError} message={uploading ? "Uploading images…" : uploadMessage} />
+        {retrySelection && <button className="admin-button" type="button" disabled={busy}
+          onClick={() => void upload(retrySelection)}>Retry upload</button>}
       </fieldset>
 
       <fieldset className="admin-panel admin-form">

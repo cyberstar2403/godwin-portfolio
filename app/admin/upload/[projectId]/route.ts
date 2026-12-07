@@ -37,6 +37,16 @@ export async function POST(request: Request, { params }: { params: Promise<{ pro
     upsert: false,
     contentType: imageTypes[extension],
   });
-  if (uploaded.error) return Response.json({ error: "Could not upload the image. Try again." }, { status: 500 });
+  if (uploaded.error) {
+    const { name, status, statusCode } = uploaded.error;
+    console.error("Project image upload failed", { name, status, statusCode });
+    if (status === 413 || statusCode === "413" || statusCode === "EntityTooLarge") {
+      return Response.json({ error: "The image exceeds the Storage size limit. Choose a smaller image." }, { status: 413 });
+    }
+    if (status === undefined || status >= 500 || status === 429) {
+      return Response.json({ error: "Image storage is temporarily unavailable. Try the upload again in a moment." }, { status: 503 });
+    }
+    return Response.json({ error: "Image storage rejected the upload. Check the portfolio bucket settings and permissions." }, { status: 422 });
+  }
   return Response.json({ asset: { kind: "upload", path } }, { status: 201 });
 }
