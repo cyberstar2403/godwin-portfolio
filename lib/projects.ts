@@ -75,8 +75,11 @@ export const projects: readonly Project[] = [
 
 export const contact = {
   email: "ezekielgodwin2403@gmail.com",
-  github: "https://github.com/cyberstar2403",
-  social: "https://x.com/cyberstar2024",
+  profiles: [
+    { id: "github", name: "GitHub", handle: "@cyberstar2403", action: "Browse repositories", href: "https://github.com/cyberstar2403" },
+    { id: "youtube", name: "YouTube", handle: "@SituationZeroFilms", action: "Watch on YouTube", href: "https://www.youtube.com/@SituationZeroFilms" },
+    { id: "facebook", name: "Facebook", handle: "@cyberstar2403", action: "Visit my page", href: "https://www.facebook.com/cyberstar2403/" },
+  ],
 };
 
 export const experience = [

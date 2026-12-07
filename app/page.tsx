@@ -12,13 +12,17 @@ export default function Home() {
       <ScrollReveal />
       <main className="shell" id="main-content">
         <section className="hero grid items-center" id="home" aria-labelledby="hero-title">
-          <div className="hero-copy">
-            <h1 className="hero-title" id="hero-title">Ezekiel<br />{" "}Godwin<span aria-hidden="true">.</span></h1>
-            <p className="hero-roles">Web Developer · Pentester · AI Video Creator</p>
-            <a className="button button-primary" href="#projects">View projects</a>
-          </div>
           <div className="hero-portrait">
             <Image className="portrait" src={portrait} alt="Portrait of Ezekiel Godwin" preload decoding="sync" unoptimized />
+          </div>
+          <div className="hero-copy">
+            <h1 className="hero-title" id="hero-title">Ezekiel <span>Godwin</span></h1>
+            <p className="hero-roles">Web Developer · Pentester · AI Video Creator</p>
+            <p className="hero-description">I build web applications, test their security, and make videos with AI.</p>
+            <div className="hero-actions">
+              <a className="button button-primary" href="#projects">View projects</a>
+              <a className="button button-secondary" href="#contact">Get in touch</a>
+            </div>
           </div>
         </section>
 
@@ -54,9 +58,25 @@ export default function Home() {
         </section>
 
         <section className="page-section contact-section" id="contact" aria-labelledby="contact-title">
-          <h2 className="section-title" id="contact-title" data-reveal>Contact</h2>
-          <p data-reveal="delayed">Have a project in mind? I’d like to hear about it.</p>
-          <a className="contact-email" href={`mailto:${contact.email}`} data-reveal="delayed">{contact.email}</a>
+          <div className="contact-intro" data-reveal>
+            <h2 className="section-title" id="contact-title">Let’s get in touch</h2>
+            <p>Have a project in mind? I’d like to hear about it.</p>
+            <a className="contact-email" href={`mailto:${contact.email}`}>{contact.email}</a>
+          </div>
+          <ul className="contact-profiles" data-reveal="delayed">
+            {contact.profiles.map((profile) => (
+              <li key={profile.id}>
+                <a className="profile-card" href={profile.href}>
+                  <span className={`profile-mark profile-mark-${profile.id}`} aria-hidden="true">
+                    {profile.id === "github" ? "GH" : profile.id === "facebook" ? "f" : "▶"}
+                  </span>
+                  <h3>{profile.name}</h3>
+                  <span className="profile-handle">{profile.handle}</span>
+                  <span className="profile-action">{profile.action}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
       </main>
       <Footer />
