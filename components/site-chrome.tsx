@@ -20,16 +20,18 @@ export function Header({ home = false }: { home?: boolean }) {
   );
 }
 
-export function Footer() {
+export function Footer({ home = false }: { home?: boolean }) {
   return (
     <footer className="shell site-footer flex flex-wrap items-center justify-between gap-4">
       <Link className="wordmark" href="/">
         <span className="monogram" aria-hidden="true">eg.</span>
         <span>Ezekiel Godwin</span>
       </Link>
-      <div className="flex items-center gap-5" aria-label="Social links">
-        {contact.profiles.map((profile) => <a href={profile.href} key={profile.id}>{profile.name}</a>)}
-      </div>
+      {home ? <a href="#home">Back to top</a> : (
+        <div className="flex items-center gap-5" aria-label="Social links">
+          {contact.profiles.map((profile) => <a href={profile.href} key={profile.id}>{profile.name}</a>)}
+        </div>
+      )}
     </footer>
   );
 }

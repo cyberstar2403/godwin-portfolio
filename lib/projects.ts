@@ -91,7 +91,7 @@ export const experience = [
 ];
 
 export const technologies = [
-  { group: "Web Development", tools: "HTML · CSS · JavaScript · TypeScript · React · Tailwind CSS · Node.js · Express · MongoDB · Supabase · Git" },
-  { group: "Pentesting", tools: "Burp Suite · Linux" },
-  { group: "AI Video", tools: "Google Flow · CapCut" },
+  { group: "Web Development", tools: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Tailwind CSS", "Node.js", "Express", "MongoDB", "Supabase", "Git"] },
+  { group: "Pentesting", tools: ["Burp Suite", "Linux"] },
+  { group: "AI Video", tools: ["Google Flow", "CapCut"] },
 ];

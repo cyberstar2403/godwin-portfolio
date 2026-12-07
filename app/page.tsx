@@ -12,7 +12,7 @@ export default function Home() {
     <>
       <Header home />
       <ScrollReveal />
-      <main className="shell" id="main-content">
+      <main className="shell portfolio-main" id="main-content">
         <section className="hero grid items-center" id="home" aria-labelledby="hero-title">
           <div className="hero-portrait">
             <Image className="portrait" src={portrait} alt="Portrait of Ezekiel Godwin" preload decoding="sync" unoptimized />
@@ -20,7 +20,7 @@ export default function Home() {
           <div className="hero-copy">
             <HeroName />
             <p className="hero-roles">Web Developer · Pentester · AI Video Creator</p>
-            <p className="hero-description">I build web applications, test their security, and make videos with AI.</p>
+            <p className="hero-description">I built CampusNest to help students at Federal University Wukari find housing near campus.</p>
             <div className="hero-actions">
               <a className="button button-primary" href="#projects">View projects</a>
               <a className="button button-secondary" href="#contact">Get in touch</a>
@@ -28,14 +28,11 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="page-section" id="projects" aria-labelledby="work-title">
-          <h2 className="section-title" id="work-title" data-reveal>Selected Work</h2>
-          <div data-reveal="delayed">
-            <ProjectGallery projects={projects} />
-          </div>
+        <section className="page-section work-section" id="projects" aria-labelledby="work-title">
+          <ProjectGallery projects={projects} />
         </section>
 
-        <section className="page-section split-section grid" id="experience" aria-labelledby="experience-title">
+        <section className="page-section background-section" id="experience" aria-labelledby="experience-title">
           <h2 className="section-title" id="experience-title" data-reveal>My Experience</h2>
           <ul className="experience-list" data-reveal="delayed">
             {experience.map((item) => (
@@ -47,13 +44,17 @@ export default function Home() {
           </ul>
         </section>
 
-        <section className="page-section split-section grid" id="skills" aria-labelledby="technologies-title">
+        <section className="page-section background-section" id="skills" aria-labelledby="technologies-title">
           <h2 className="section-title" id="technologies-title" data-reveal>Technologies I Use</h2>
           <dl className="technology-list" data-reveal="delayed">
             {technologies.map((item) => (
               <div key={item.group}>
                 <dt>{item.group}</dt>
-                <dd>{item.tools}</dd>
+                <dd>
+                  <ul className="technology-tools">
+                    {item.tools.map((tool) => <li key={tool}>{tool}</li>)}
+                  </ul>
+                </dd>
               </div>
             ))}
           </dl>
@@ -72,8 +73,10 @@ export default function Home() {
                   <span className={`profile-mark profile-mark-${profile.id}`} aria-hidden="true">
                     {profile.id === "github" ? "GH" : profile.id === "facebook" ? "f" : "▶"}
                   </span>
-                  <h3>{profile.name}</h3>
-                  <span className="profile-handle">{profile.handle}</span>
+                  <div className="profile-details">
+                    <h3>{profile.name}</h3>
+                    <span className="profile-handle">{profile.handle}</span>
+                  </div>
                   <span className="profile-action">{profile.action}</span>
                 </a>
               </li>
@@ -81,7 +84,7 @@ export default function Home() {
           </ul>
         </section>
       </main>
-      <Footer />
+      <Footer home />
     </>
   );
 }

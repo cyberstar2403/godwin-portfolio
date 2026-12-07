@@ -123,80 +123,88 @@ export function ProjectGallery({ projects }: { projects: readonly Project[] }) {
   }
 
   return (
-    <div className="project-gallery" role="region" aria-roledescription="carousel" aria-label="Projects" onKeyDown={onKeyDown}>
-      <div
-        className="gallery-stage"
-        onPointerDown={onPointerDown}
-        onPointerUp={onPointerUp}
-        onPointerCancel={() => { gesture.current = null; }}
-        onClickCapture={(event) => {
-          if (performance.now() >= suppressClickUntil.current) return;
-          event.preventDefault();
-          event.stopPropagation();
-        }}
-      >
-        {projects.map((project, index) => {
-          const current = active === index;
-          return (
-            <article
-              className="gallery-slide"
-              key={project.slug}
-              ref={(node) => { cards.current[index] = node; }}
-              style={cardPose(index, 0, count) as CSSProperties}
-              data-active={current}
-              aria-label={project.title}
-            >
-              <div className="gallery-card-inner" aria-hidden={!current}>
-                {project.image ? (
-                  <ProjectMedia image={project.image} />
-                ) : (
-                  <div className="gallery-media-note">{project.mediaNote}</div>
-                )}
-                <div className="gallery-card-copy">
-                  <p className="eyebrow">{project.discipline}</p>
-                  <h3>{project.title}</h3>
-                  <p className="project-summary">{project.summary}</p>
-                  <Link
-                    className="gallery-project-link project-link"
-                    href={`/projects/${project.slug}/`}
-                    aria-label={`View project: ${project.title}`}
-                    tabIndex={current ? 0 : -1}
-                    ref={(node) => { links.current[index] = node; }}
-                  >
-                    View project
-                  </Link>
-                </div>
-              </div>
-              {!current && (
-                <button
-                  type="button"
-                  className="gallery-select"
-                  aria-label={`Bring ${project.title} to front`}
-                  onClick={(event) => select(index, event.detail === 0)}
-                />
-              )}
-            </article>
-          );
-        })}
-      </div>
-      <div className="gallery-controls">
-        <button type="button" className="gallery-arrow" aria-label="Previous project" onClick={() => rotate(-1)}>
-          <span aria-hidden="true">‹</span>
-        </button>
-        <div className="gallery-indicators" aria-label="Choose a project">
+    <div className="project-gallery" role="region" aria-roledescription="carousel" aria-labelledby="work-title" onKeyDown={onKeyDown}>
+      <div className="gallery-sidebar" data-reveal>
+        <h2 className="section-title" id="work-title">Selected Work</h2>
+        <ul className="gallery-index" aria-label="Choose a project">
           {projects.map((project, index) => (
-            <button
-              type="button"
-              key={project.slug}
-              aria-label={`Show ${project.title}`}
-              aria-current={active === index ? "true" : undefined}
-              onClick={() => select(index)}
-            />
+            <li key={project.slug}>
+              <button
+                type="button"
+                aria-label={`Show ${project.title}`}
+                aria-current={active === index ? "true" : undefined}
+                aria-controls="project-slides"
+                onClick={() => select(index)}
+              >
+                <span className="gallery-index-title">{project.title}</span>
+                <span className="gallery-index-discipline">{project.discipline}</span>
+              </button>
+            </li>
           ))}
+        </ul>
+      </div>
+      <div className="gallery-content" data-reveal="delayed">
+        <div
+          className="gallery-stage"
+          id="project-slides"
+          onPointerDown={onPointerDown}
+          onPointerUp={onPointerUp}
+          onPointerCancel={() => { gesture.current = null; }}
+          onClickCapture={(event) => {
+            if (performance.now() >= suppressClickUntil.current) return;
+            event.preventDefault();
+            event.stopPropagation();
+          }}
+        >
+          {projects.map((project, index) => {
+            const current = active === index;
+            return (
+              <article
+                className="gallery-slide"
+                key={project.slug}
+                ref={(node) => { cards.current[index] = node; }}
+                style={cardPose(index, 0, count) as CSSProperties}
+                data-active={current}
+                aria-label={project.title}
+              >
+                <div className={project.image ? "gallery-card-inner" : "gallery-card-inner gallery-card-text"} aria-hidden={!current}>
+                  {project.image && <ProjectMedia image={project.image} />}
+                  <div className="gallery-card-copy">
+                    <p className="eyebrow">{project.discipline}</p>
+                    <h3>{project.title}</h3>
+                    <p className="project-summary">{project.summary}</p>
+                    {project.mediaNote && <p className="gallery-media-note">{project.mediaNote}</p>}
+                    <Link
+                      className="gallery-project-link project-link"
+                      href={`/projects/${project.slug}/`}
+                      aria-label={`View project: ${project.title}`}
+                      tabIndex={current ? 0 : -1}
+                      ref={(node) => { links.current[index] = node; }}
+                    >
+                      View project
+                    </Link>
+                  </div>
+                </div>
+                {!current && (
+                  <button
+                    type="button"
+                    className="gallery-select"
+                    aria-label={`Bring ${project.title} to front`}
+                    onClick={(event) => select(index, event.detail === 0)}
+                  />
+                )}
+              </article>
+            );
+          })}
         </div>
-        <button type="button" className="gallery-arrow" aria-label="Next project" onClick={() => rotate(1)}>
-          <span aria-hidden="true">›</span>
-        </button>
+        <div className="gallery-controls">
+          <button type="button" className="gallery-arrow" aria-label="Previous project" onClick={() => rotate(-1)}>
+            <span aria-hidden="true">‹</span>
+          </button>
+          <button type="button" className="gallery-arrow" aria-label="Next project" onClick={() => rotate(1)}>
+            <span aria-hidden="true">›</span>
+          </button>
+        </div>
       </div>
       <p className="sr-only" aria-live="polite" aria-atomic="true">
         {projects[active].title}, project {active + 1} of {count}
