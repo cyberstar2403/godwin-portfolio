@@ -34,7 +34,7 @@ export default async function Home() {
 
         <section className="page-section about-section" id="about" aria-labelledby="about-title">
           <h2 className="section-title" id="about-title" data-reveal>About me</h2>
-          <p className="about-copy" data-reveal="delayed">I’m Ezekiel. I built CampusNest to help students at Federal University Wukari find housing. My other work includes checking a sign-in page in a training lab and making a short advert with AI.</p>
+          <p className="about-copy" data-reveal="delayed">I’m a web developer who likes making complicated tasks feel simple. I pay attention to where people get stuck and how their information is protected. When I make short adverts with AI, I start with the message and build the visuals around it.</p>
         </section>
 
         <section className="page-section" id="skills" aria-labelledby="technologies-title">
