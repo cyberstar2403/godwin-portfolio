@@ -4,10 +4,14 @@ import { HeroName } from "@/components/hero-name";
 import { Footer, Header } from "@/components/site-chrome";
 import { ProjectGallery } from "@/components/project-gallery";
 import { ScrollReveal } from "@/components/scroll-reveal";
-import { contact, experience, projects, technologies } from "@/lib/projects";
+import { contact, experience, technologies } from "@/lib/projects";
+import { featuredProjects } from "@/lib/published-projects";
 import portrait from "@/assets/image/image-25.jpg";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const projects = await featuredProjects();
   return (
     <>
       <Header home />
@@ -66,7 +70,12 @@ export default function Home() {
         </section>
 
         <section className="page-section work-section" id="projects" aria-labelledby="work-title">
-          <ProjectGallery projects={projects} />
+          {projects.length > 0 ? <ProjectGallery key={projects.map(({ slug }) => slug).join("/")} projects={projects} /> : (
+            <>
+              <h2 className="section-title" id="work-title">Selected Work</h2>
+              <p className="media-note">No projects are featured right now.</p>
+            </>
+          )}
         </section>
 
         <section className="page-section contact-section" id="contact" aria-labelledby="contact-title">

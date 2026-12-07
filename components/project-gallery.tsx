@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent, PointerEvent } from "react";
 import { ProjectMedia } from "@/components/project-media";
-import type { Project } from "@/lib/projects";
+import type { GalleryProject } from "@/lib/published-projects";
 
 const easeTime = 188;
 const travelTime = 1050;
@@ -28,7 +28,7 @@ function cardPose(index: number, position: number, count: number) {
   };
 }
 
-export function ProjectGallery({ projects }: { projects: readonly Project[] }) {
+export function ProjectGallery({ projects }: { projects: readonly GalleryProject[] }) {
   const [active, setActive] = useState(0);
   const cards = useRef<(HTMLElement | null)[]>([]);
   const links = useRef<(HTMLAnchorElement | null)[]>([]);
@@ -61,7 +61,7 @@ export function ProjectGallery({ projects }: { projects: readonly Project[] }) {
   }
 
   function rotate(step: number) {
-    if (!step) return;
+    if (!step || count < 2) return;
     destination.current += step;
     const target = destination.current;
     setActive(wrap(target, count));
@@ -174,6 +174,7 @@ export function ProjectGallery({ projects }: { projects: readonly Project[] }) {
                     <Link
                       className="gallery-project-link project-link"
                       href={`/projects/${project.slug}/`}
+                      prefetch={false}
                       aria-label={`View project: ${project.title}`}
                       tabIndex={current ? 0 : -1}
                       ref={(node) => { links.current[index] = node; }}
@@ -194,14 +195,14 @@ export function ProjectGallery({ projects }: { projects: readonly Project[] }) {
             );
           })}
         </div>
-        <div className="gallery-controls">
+        {count > 1 && <div className="gallery-controls">
           <button type="button" className="gallery-arrow" aria-label="Previous project" onClick={() => rotate(-1)}>
             <span aria-hidden="true">‹</span>
           </button>
           <button type="button" className="gallery-arrow" aria-label="Next project" onClick={() => rotate(1)}>
             <span aria-hidden="true">›</span>
           </button>
-        </div>
+        </div>}
       </div>
       <p className="sr-only" aria-live="polite" aria-atomic="true">
         {projects[active].title}, project {active + 1} of {count}

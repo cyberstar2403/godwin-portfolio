@@ -908,3 +908,15 @@ body {
   .profile-card { padding: .6rem; box-shadow: none; }
   .site-footer { min-height: 2.7rem; }
 }
+
+.case-story p { white-space: pre-line; }
+
+.case-screenshots {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.case-screenshots h2 { font: 690 clamp(1.55rem, 3vw, 2.15rem)/1.12 var(--display); }
+.case-screenshots figure { min-width: 0; }
+.case-screenshots figcaption { margin-top: .65rem; color: var(--muted); font-size: .875rem; }
+.case-screenshots .project-media { border-radius: .6rem; }

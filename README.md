@@ -1,12 +1,28 @@
 # Ezekiel’s portfolio
 
-This visual review branch uses Next.js App Router, TypeScript, and Tailwind CSS. Project entries, experience, and contact details live in `lib/projects.ts`.
+The homepage, published project pages, and private dashboard use Next.js App Router, TypeScript, and Tailwind CSS. The gallery and public project pages read published snapshots from Supabase.
 
-## Preview locally
+## Run the preview
 
-Run `npm ci` then `npm run dev` from the repository. Open the local URL printed by Next.js. The CampusNest case study is at `/projects/campusnest/`.
+Run `npm ci`, then `npm run dev`. Open the URL printed by Next.js. The dashboard is at `/admin/` and the CampusNest case study is at `/projects/campusnest/`. With no Supabase configuration, the public preview shows the three bundled projects and the dashboard displays a setup message.
 
-Run `npm run build` to export the public pages to `out/`. To make a local export with GitHub Pages project URLs, set `PORTFOLIO_BASE_PATH=/godwin-portfolio` when building and serve the output under that path.
+The dashboard requires a Next.js server. Use `npm run build` and `npm start` for a production-mode preview. Set `PORTFOLIO_BASE_PATH=/godwin-portfolio` at build time to retain the original URL prefix on a host that serves the app under that path. GitHub Pages can serve the previous static site. A Node-compatible Next.js host is required for this branch.
+
+## Connect Supabase
+
+1. Copy `.env.example` to `.env.local`. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from your Supabase project. Use the publishable client key. Keep privileged keys out of the app.
+2. Apply both SQL files in `supabase/migrations/` in filename order through the Supabase CLI or SQL Editor. The first creates the database and Storage policies. The second publishes the three existing projects and sets their gallery order.
+3. Add the owner's email/password account in **Authentication → Users** as needed. Disable public sign-ups if the Supabase project is dedicated to the portfolio. Use the account's Auth user UUID in the SQL Editor to designate it as the owner.
+
+   ```sql
+   insert into portfolio_private.owner (singleton, user_id)
+   values (true, '<owner Auth user UUID>')
+   on conflict (singleton) do update set user_id = excluded.user_id;
+   ```
+
+4. Restart Next.js and sign in at `/admin/`. Saving or previewing keeps the current published snapshot live. Publishing updates the public page and any featured card. Unpublishing removes both and keeps the editable draft.
+
+Supabase Storage uses one private bucket. Each upload has an immutable path, and public access requires a published snapshot to reference it. The dashboard serves draft images and previews through authenticated routes.
 
 ## Project assets
 
