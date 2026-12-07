@@ -34,7 +34,6 @@ export default async function ProjectPage({ params }: Props) {
         <article>
           <header className="case-header">
             <div>
-              {project.name && <p className="case-project-name">{project.name}</p>}
               <h1>{project.title}</h1>
               <p className="case-summary">{project.summary}</p>
             </div>

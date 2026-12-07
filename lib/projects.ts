@@ -6,7 +6,6 @@ export type Project = {
   slug: string;
   title: string;
   tabLabel: string;
-  name?: string;
   summary: string;
   stack?: readonly string[];
   image?: { src: StaticImageData; mobile?: StaticImageData; alt: string; caption: string };
@@ -18,10 +17,9 @@ export type Project = {
 export const projects: readonly Project[] = [
   {
     slug: "campusnest",
-    title: "Finding a room near campus",
+    title: "CampusNest",
     tabLabel: "Student housing",
-    name: "CampusNest",
-    summary: "Students at Federal University Wukari can compare rooms by location, room type, and rent before contacting an agent.",
+    summary: "Students can compare rooms by location, room type, and rent before they contact an agent.",
     stack: ["React", "TypeScript", "Tailwind CSS", "Supabase"],
     image: {
       src: campusnestCapture,
@@ -50,7 +48,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "sql-injection-training-lab",
-    title: "When a login fails",
+    title: "SQL Injection Training Lab",
     tabLabel: "Website safety",
     summary: "In a practice exercise, I found a sign-in flaw that let me open a different account.",
     mediaNote: "A screenshot from the exercise is pending.",
@@ -67,7 +65,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "cybers-studio-advert",
-    title: "A short advert for Cyber’s Studio",
+    title: "Cyber’s Studio Advert",
     tabLabel: "Short video",
     summary: "I used AI to make a short promotional video for Cyber’s Studio.",
     mediaNote: "The video isn’t available here yet.",
@@ -88,12 +86,12 @@ export const contact = {
 };
 
 export const experience = [
-  { organization: "Sandlip Technologies", role: "Student work placement (SIWES)" },
+  { organization: "Sandlip Technologies", role: "Internship" },
   { organization: "KORNECT Academy", role: "Training" },
 ];
 
 export const technologies = [
-  { group: "Build a website", description: "Make a site people can use on a phone or computer to find information or get something done.", tools: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Tailwind CSS", "Node.js", "Express", "MongoDB", "Supabase", "Git"] },
-  { group: "Check a website’s security", description: "Look for problems that could expose private information or let someone sign in as another person.", tools: ["Burp Suite", "Linux"] },
-  { group: "Make a short video", description: "Create scenes with AI and edit them into a short advert or story.", tools: ["Google Flow", "CapCut"] },
+  { group: "Web Development", description: "Make a site people can use on a phone or computer to find information or get something done.", tools: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Tailwind CSS", "Node.js", "Express", "MongoDB", "Supabase", "Git"] },
+  { group: "Pentesting", description: "Look for problems that could expose private information or let someone sign in as another person.", tools: ["Burp Suite", "Linux"] },
+  { group: "AI Video", description: "Create scenes with AI and edit them into a short advert or story.", tools: ["Google Flow", "CapCut"] },
 ];

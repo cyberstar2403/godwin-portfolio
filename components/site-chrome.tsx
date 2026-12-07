@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SiteNavigation } from "@/components/site-navigation";
 import { contact } from "@/lib/projects";
 
 export function Header({ home = false }: { home?: boolean }) {
@@ -6,12 +7,7 @@ export function Header({ home = false }: { home?: boolean }) {
     <header className="site-header">
       <div className="shell header-inner">
         <Link className="wordmark" href="/" aria-label="Ezekiel home">Ezekiel</Link>
-        <nav aria-label="Main navigation" className="flex items-center">
-          <Link href={home ? "#projects" : "/#projects"}>Work</Link>
-          <Link href={home ? "#experience" : "/#experience"}>Experience</Link>
-          <Link className="nav-tools" href={home ? "#skills" : "/#skills"}>Tools</Link>
-          <Link className="nav-contact" href={home ? "#contact" : "/#contact"}>Contact</Link>
-        </nav>
+        <SiteNavigation home={home} />
       </div>
     </header>
   );

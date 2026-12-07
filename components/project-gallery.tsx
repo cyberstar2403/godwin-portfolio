@@ -125,7 +125,7 @@ export function ProjectGallery({ projects }: { projects: readonly Project[] }) {
   return (
     <div className="project-gallery" role="region" aria-roledescription="carousel" aria-labelledby="work-title" onKeyDown={onKeyDown}>
       <div className="gallery-heading" data-reveal>
-        <h2 className="section-title" id="work-title">What I’ve made</h2>
+        <h2 className="section-title" id="work-title">Selected Work</h2>
         <ul className="gallery-index" aria-label="Choose a project">
           {projects.map((project, index) => (
             <li key={project.slug}>
@@ -168,7 +168,6 @@ export function ProjectGallery({ projects }: { projects: readonly Project[] }) {
                 <div className={project.image ? "gallery-card-inner" : "gallery-card-inner gallery-card-text"} aria-hidden={!current}>
                   {project.image && <ProjectMedia image={project.image} />}
                   <div className="gallery-card-copy">
-                    {project.name && <p className="gallery-project-name">{project.name}</p>}
                     <h3>{project.title}</h3>
                     <p className="project-summary">{project.summary}</p>
                     {project.mediaNote && <p className="gallery-media-note">{project.mediaNote}</p>}

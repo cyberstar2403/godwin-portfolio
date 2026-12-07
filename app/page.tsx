@@ -3,7 +3,6 @@ import { ContactIcons } from "@/components/contact-icons";
 import { HeroName } from "@/components/hero-name";
 import { Footer, Header } from "@/components/site-chrome";
 import { ProjectGallery } from "@/components/project-gallery";
-import { ReplayIntro } from "@/components/replay-intro";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { contact, experience, projects, technologies } from "@/lib/projects";
 import portrait from "@/assets/image/image-25.jpg";
@@ -17,12 +16,11 @@ export default function Home() {
         <section className="hero grid items-center" id="home" aria-labelledby="hero-title">
           <div className="hero-portrait">
             <Image className="portrait" src={portrait} alt="Portrait of Ezekiel" preload decoding="sync" unoptimized />
-            <ReplayIntro />
           </div>
           <div className="hero-copy">
             <HeroName />
-            <p className="hero-roles">Websites, security testing, and AI video</p>
-            <p className="hero-description">I built a website to help students at Federal University Wukari find a room near campus.</p>
+            <p className="hero-roles">Web Developer · Pentester · AI Video Creator</p>
+            <p className="hero-description">I build web applications, test their security, and make videos with AI.</p>
             <div className="hero-actions">
               <a className="button button-primary" href="#projects">View projects</a>
               <a className="button button-secondary" href="#contact">Get in touch</a>
@@ -30,24 +28,13 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="page-section work-section" id="projects" aria-labelledby="work-title">
-          <ProjectGallery projects={projects} />
+        <section className="page-section about-section" id="about" aria-labelledby="about-title">
+          <h2 className="section-title" id="about-title" data-reveal>About me</h2>
+          <p className="about-copy" data-reveal="delayed">I’m Ezekiel. I built CampusNest to help students at Federal University Wukari find housing. My other work includes checking a sign-in page in a training lab and making a short advert with AI.</p>
         </section>
 
-        <section className="page-section background-section" id="experience" aria-labelledby="experience-title">
-          <h2 className="section-title" id="experience-title" data-reveal>Where I’ve learned</h2>
-          <ul className="experience-list" data-reveal="delayed">
-            {experience.map((item) => (
-              <li key={item.organization}>
-                <h3>{item.organization}</h3>
-                <p>{item.role}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="page-section background-section" id="skills" aria-labelledby="technologies-title">
-          <h2 className="section-title" id="technologies-title" data-reveal>What I can help with</h2>
+        <section className="page-section" id="skills" aria-labelledby="technologies-title">
+          <h2 className="section-title" id="technologies-title" data-reveal>Service</h2>
           <dl className="technology-list" data-reveal="delayed">
             {technologies.map((item) => (
               <div key={item.group}>
@@ -64,6 +51,22 @@ export default function Home() {
               </div>
             ))}
           </dl>
+        </section>
+
+        <section className="page-section" id="experience" aria-labelledby="experience-title">
+          <h2 className="section-title" id="experience-title" data-reveal>Work Experience</h2>
+          <ul className="experience-list" data-reveal="delayed">
+            {experience.map((item) => (
+              <li key={item.organization}>
+                <h3>{item.organization}</h3>
+                <p>{item.role}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="page-section work-section" id="projects" aria-labelledby="work-title">
+          <ProjectGallery projects={projects} />
         </section>
 
         <section className="page-section contact-section" id="contact" aria-labelledby="contact-title">
