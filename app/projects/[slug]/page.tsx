@@ -34,7 +34,7 @@ export default async function ProjectPage({ params }: Props) {
         <article>
           <header className="case-header">
             <div>
-              <p className="eyebrow">{project.discipline}</p>
+              {project.name && <p className="case-project-name">{project.name}</p>}
               <h1>{project.title}</h1>
               <p className="case-summary">{project.summary}</p>
             </div>
@@ -62,10 +62,12 @@ export default async function ProjectPage({ params }: Props) {
             <div className={`case-content grid${project.stack ? " case-content-with-stack" : ""}`}>
               {project.stack && (
                 <aside className="case-stack" aria-labelledby="stack-title">
-                  <h2 className="eyebrow" id="stack-title">Technologies</h2>
-                  <ul className="flex flex-wrap gap-2">
-                    {project.stack.map((technology) => <li key={technology}>{technology}</li>)}
-                  </ul>
+                  <details className="tool-details">
+                    <summary id="stack-title">Tools I used</summary>
+                    <ul className="flex flex-wrap gap-2">
+                      {project.stack.map((technology) => <li key={technology}>{technology}</li>)}
+                    </ul>
+                  </details>
                 </aside>
               )}
               <div className="case-story">

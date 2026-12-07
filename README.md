@@ -1,4 +1,4 @@
-# Ezekiel Godwin portfolio
+# Ezekiel’s portfolio
 
 This visual review branch uses Next.js App Router, TypeScript, and Tailwind CSS. Project entries, experience, and contact details live in `lib/projects.ts`.
 

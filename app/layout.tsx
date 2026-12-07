@@ -17,8 +17,8 @@ const bodyFont = localFont({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Ezekiel Godwin — Portfolio", template: "%s — Ezekiel Godwin" },
-  description: "Selected projects by Ezekiel Godwin, web developer, pentester, and AI video creator.",
+  title: { default: "Ezekiel — Portfolio", template: "%s — Ezekiel" },
+  description: "Explore Ezekiel’s websites, security practice, and short films made with AI.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

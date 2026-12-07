@@ -19,7 +19,7 @@ export function ScrollReveal() {
     }, { rootMargin: "0px 0px -7% 0px", threshold: 0.08 });
 
     document.querySelectorAll<HTMLElement>("[data-reveal]").forEach((element) => {
-      if (element.getBoundingClientRect().top < innerHeight - 24) return;
+      if (element.dataset.reveal !== "gallery" && element.getBoundingClientRect().top < innerHeight - 24) return;
       pending.add(element);
       element.classList.add("reveal-pending");
       observer.observe(element);
