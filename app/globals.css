@@ -427,20 +427,27 @@ body {
 .contact-section { text-align: center; }
 .contact-intro > p { margin-top: .75rem; color: var(--muted); }
 
-.contact-email {
-  display: inline-flex;
-  min-height: 2.75rem;
+.contact-icons {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  margin-top: .35rem;
-  color: var(--accent);
-  font-weight: 700;
-  overflow-wrap: anywhere;
-  text-decoration: underline;
-  text-underline-offset: .3em;
+  gap: .65rem;
+  margin-top: 1.1rem;
 }
 
-.contact-email:hover { color: var(--accent-hover); }
+.contact-icons a {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  background: var(--panel);
+  color: var(--accent);
+}
+
+.contact-icons a:hover { border-color: var(--accent); background: var(--accent-tint); }
 
 .contact-profiles {
   display: grid;

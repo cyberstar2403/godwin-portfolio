@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ContactIcons } from "@/components/contact-icons";
 import { Footer, Header } from "@/components/site-chrome";
 import { ProjectGallery } from "@/components/project-gallery";
 import { ScrollReveal } from "@/components/scroll-reveal";
@@ -61,7 +62,7 @@ export default function Home() {
           <div className="contact-intro" data-reveal>
             <h2 className="section-title" id="contact-title">Let’s get in touch</h2>
             <p>Have a project in mind? I’d like to hear about it.</p>
-            <a className="contact-email" href={`mailto:${contact.email}`}>{contact.email}</a>
+            <ContactIcons />
           </div>
           <ul className="contact-profiles" data-reveal="delayed">
             {contact.profiles.map((profile) => (

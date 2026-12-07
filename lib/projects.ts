@@ -75,6 +75,9 @@ export const projects: readonly Project[] = [
 
 export const contact = {
   email: "ezekielgodwin2403@gmail.com",
+  linkedin: "https://www.linkedin.com/in/cyberstar2403/",
+  x: "https://x.com/cyberstar2403",
+  whatsapp: "https://wa.me/2347078342750",
   profiles: [
     { id: "github", name: "GitHub", handle: "@cyberstar2403", action: "Browse repositories", href: "https://github.com/cyberstar2403" },
     { id: "youtube", name: "YouTube", handle: "@SituationZeroFilms", action: "Watch on YouTube", href: "https://www.youtube.com/@SituationZeroFilms" },
