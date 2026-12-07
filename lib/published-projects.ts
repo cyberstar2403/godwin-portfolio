@@ -34,14 +34,14 @@ export function projectView(slug: string, data: unknown, draft = false) {
     mediaNote: content.mediaNote,
     stack: content.technologies,
     story: content.story,
-    links: projectLinks(content),
+    links: projectLinks(slug, content),
   };
 }
 
-function projectLinks(content: ProjectContent) {
+function projectLinks(slug: string, content: ProjectContent) {
   return [
     { label: "Try the website", href: content.liveUrl },
-    { label: "Watch the video", href: content.videoUrl },
+    { label: slug === "cybers-studio-advert" ? "Watch advert" : "Watch the video", href: content.videoUrl },
     { label: "View the code", href: content.repositoryUrl },
   ].filter((link) => link.href);
 }

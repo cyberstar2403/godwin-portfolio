@@ -11,7 +11,7 @@ The dashboard requires a Next.js server. Use `npm run build` and `npm start` for
 ## Connect Supabase
 
 1. Copy `.env.example` to `.env.local`. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from your Supabase project. Use the publishable client key. Keep privileged keys out of the app.
-2. Apply both SQL files in `supabase/migrations/` in filename order through the Supabase CLI or SQL Editor. The first creates the database and Storage policies. The second publishes the three existing projects and sets their gallery order.
+2. Apply the SQL files in `supabase/migrations/` in filename order through the Supabase CLI or SQL Editor. They create the database and Storage policies, publish the three existing projects in their gallery order, and add the Cyber’s Studio Reel link.
 3. Add the owner's email/password account in **Authentication → Users** as needed. Disable public sign-ups if the Supabase project is dedicated to the portfolio. Use the account's Auth user UUID in the SQL Editor to designate it as the owner.
 
    ```sql
