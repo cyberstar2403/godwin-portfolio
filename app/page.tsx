@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ContactIcons } from "@/components/contact-icons";
+import { HeroName } from "@/components/hero-name";
 import { Footer, Header } from "@/components/site-chrome";
 import { ProjectGallery } from "@/components/project-gallery";
 import { ScrollReveal } from "@/components/scroll-reveal";
@@ -17,7 +18,7 @@ export default function Home() {
             <Image className="portrait" src={portrait} alt="Portrait of Ezekiel Godwin" preload decoding="sync" unoptimized />
           </div>
           <div className="hero-copy">
-            <h1 className="hero-title" id="hero-title">Ezekiel <span>Godwin</span></h1>
+            <HeroName />
             <p className="hero-roles">Web Developer · Pentester · AI Video Creator</p>
             <p className="hero-description">I build web applications, test their security, and make videos with AI.</p>
             <div className="hero-actions">

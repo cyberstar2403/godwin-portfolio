@@ -146,12 +146,71 @@ body {
 }
 
 .hero-title {
-  max-width: 10ch;
-  font: 740 clamp(3.5rem, 6.25vw, 6.2rem)/.92 var(--display);
-  letter-spacing: -.07em;
+  --lettering-height: clamp(3.65rem, 7vw, 6.3rem);
+  display: grid;
+  justify-items: start;
 }
 
-.hero-title span { color: var(--accent); }
+.hero-lettering {
+  --lettering-delay: .05s;
+  --lettering-fill: var(--ink);
+  --lettering-stripe: var(--accent);
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: var(--lettering-height);
+}
+
+.hero-lettering-godwin {
+  --lettering-delay: .32s;
+  --lettering-fill: var(--accent);
+  --lettering-stripe: var(--ink);
+}
+
+.lettering-outline { fill: var(--surface); stroke: var(--ink); stroke-width: 1.05px; }
+.lettering-ink { fill: var(--lettering-fill); }
+.lettering-accent { fill: var(--lettering-stripe); }
+
+.lettering-sweep {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: lettering-fill 2.7s cubic-bezier(.48, .02, .25, 1) var(--lettering-delay) both;
+}
+
+.lettering-trace {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.2px;
+  stroke-dasharray: 1;
+  opacity: 0;
+  animation: lettering-trace 2s ease-out var(--lettering-delay) both;
+}
+
+.lettering-guides {
+  animation: lettering-guides 2.85s ease-out var(--lettering-delay) both;
+  opacity: .3;
+}
+
+.lettering-guides rect { fill: var(--panel); stroke: var(--accent); stroke-width: 1.2; }
+.lettering-baselines, .lettering-handles { fill: none; stroke: var(--accent); stroke-width: .7px; }
+.lettering-baselines { stroke-dasharray: 3 4; }
+
+@keyframes lettering-fill {
+  0%, 16% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+@keyframes lettering-trace {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  15% { opacity: .8; }
+  76% { stroke-dashoffset: 0; opacity: .8; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes lettering-guides {
+  0%, 24% { opacity: .85; }
+  100% { opacity: .3; }
+}
 
 .hero-roles {
   margin-top: 1.15rem;
@@ -569,7 +628,7 @@ body {
 
 @media (max-width: 900px) {
   .shell { width: calc(100% - 3.25rem); }
-  .hero-title { font-size: clamp(3.25rem, 7.1vw, 4.6rem); }
+  .hero-title { --lettering-height: clamp(3.25rem, 7.8vw, 4.8rem); }
   .project-media { min-height: 12rem; }
 }
 
@@ -589,7 +648,12 @@ body {
     padding-block: .5rem 2.1rem;
     text-align: center;
   }
-  .hero-title { max-width: none; font-size: clamp(2.45rem, 9.1vw, 4rem); line-height: .98; }
+  .hero-title {
+    --lettering-height: clamp(2rem, 9.55vw, 3.9rem);
+    display: flex;
+    justify-content: center;
+    gap: .14rem;
+  }
   .hero-roles { margin-top: .55rem; }
   .hero-description { margin: .45rem auto 0; }
   .hero-actions { justify-content: center; margin-top: .8rem; }
@@ -637,6 +701,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .portrait { animation: none; }
+  .lettering-sweep, .lettering-trace, .lettering-guides { animation: none; }
   .button { transition: none; }
   .reveal-enter, .reveal-pending { animation: none; opacity: 1; transform: none; }
 }
@@ -657,7 +722,8 @@ body {
     padding-block: 1.25rem;
     break-inside: avoid;
   }
-  .hero-title { font-size: 4.4rem; }
+  .hero-title { --lettering-height: 3.7rem; }
+  .lettering-sweep, .lettering-trace, .lettering-guides { animation: none; }
   .hero-roles { margin-top: .9rem; font-size: .9rem; }
   .hero-actions { margin-top: .75rem; }
   .hero-portrait { aspect-ratio: 1.27; }
