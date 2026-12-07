@@ -6,7 +6,7 @@ The homepage, published project pages, and private dashboard use Next.js App Rou
 
 Run `npm ci`, then `npm run dev`. Open the URL printed by Next.js. The dashboard is at `/admin/` and the CampusNest case study is at `/projects/campusnest/`. With no Supabase configuration, the public preview shows the three bundled projects and the dashboard displays a setup message.
 
-The dashboard requires a Next.js server. Use `npm run build` and `npm start` for a production-mode preview. Set `PORTFOLIO_BASE_PATH=/godwin-portfolio` at build time to retain the original URL prefix on a host that serves the app under that path. GitHub Pages can serve the previous static site. A Node-compatible Next.js host is required for this branch.
+The dashboard requires a Next.js server. Use `npm run build` and `npm start` for a production-mode preview. Vercel serves the app at the root of `godwin-portfolio-six-gilt.vercel.app`. The root `index.html` forwards visitors from the original GitHub Pages address to Vercel. Set `PORTFOLIO_BASE_PATH=/godwin-portfolio` only when the Next.js app is served under that subpath, such as the local compatibility preview.
 
 ## Connect Supabase
 
